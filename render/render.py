@@ -930,13 +930,29 @@ def science_lab(t, P):
     ln = lattice_layer(lat, ph, name, LAB_DIR)
     return img + (line_col - img) * (ln * LAB_OPACITY)[..., None]
 
-DESIGNS = {"hex-pulse": hex_pulse, "radar-rings": radar_rings, "geo-tiles": geo_tiles, "doodle-play": doodle_play, "quiz-doodles": quiz_doodles, "spotlight-stage": spotlight_stage, "neon-arena": neon_arena, "quiz-pop": quiz_pop, "diagonal-slash": diagonal_slash, "icon-frame": icon_frame_scroll, "icon-frame-float": icon_frame, "pet-pals": pet_pals, "dream-home": dream_home, "snack-attack": snack_attack, "sound-wave": sound_wave, "world-explorer": world_explorer, "science-lab": science_lab,
+# ---------------- Design 23: Culinary Risk (food science & culinary risks, even lattice) ----------------
+RISK_OPACITY = 0.12
+RISK_DIR = {"blue": (-2, 2),     # ↙ top-right -> bottom-left
+            "green": (0, -5),    # ↑ bottom -> top
+            "purple": (3, 2),    # ↘ top-left -> bottom-right
+            "orange": (2, -2),   # ↗ bottom-left -> top-right
+            "pink": (0, 5)}      # ↓ top -> bottom
+def culinary_risk(t, P):
+    ph = t / DUR; name = P.get("name"); D = doodles
+    icons = [D.chili, D.mushroom, D.pufferfish, D.thermometer, D.flame]
+    lat = build_lattice("risk-lat", icons, [D.star5, D.dot], dx=220, dy=190, size=112, small_size=26, rot=10, stroke=7.0, fill=tuple(icons))
+    img = stops_radial(FRAME_STOPS.get(name, QUIZ_STOPS.get(name, DOODLE_STOPS.get(name, PURPLE_REF))), ph)
+    line_col = np.float32([1, 1, 1]) * 0.45 + (hexc(FRAME_LINE[name]) if name in FRAME_LINE else P["accent"]) * 0.55
+    ln = lattice_layer(lat, ph, name, RISK_DIR)
+    return img + (line_col - img) * (ln * RISK_OPACITY)[..., None]
+
+DESIGNS = {"hex-pulse": hex_pulse, "radar-rings": radar_rings, "geo-tiles": geo_tiles, "doodle-play": doodle_play, "quiz-doodles": quiz_doodles, "spotlight-stage": spotlight_stage, "neon-arena": neon_arena, "quiz-pop": quiz_pop, "diagonal-slash": diagonal_slash, "icon-frame": icon_frame_scroll, "icon-frame-float": icon_frame, "pet-pals": pet_pals, "dream-home": dream_home, "snack-attack": snack_attack, "sound-wave": sound_wave, "world-explorer": world_explorer, "science-lab": science_lab, "culinary-risk": culinary_risk,
            "bokeh-sparkle": lambda t, P: bokeh_sparkle(t, P, canva_radial(P["c0"], P["c1"]) if "c0" in P else backdrop(P))}
 
 def frame(design, color, t):
     P = pal(color)
     img = DESIGNS[design](t, P)
-    vig = 1 if ('stops' in P or design in ('doodle-play', 'quiz-doodles', 'spotlight-stage', 'neon-arena', 'quiz-pop', 'diagonal-slash', 'icon-frame', 'icon-frame-float', 'pet-pals', 'dream-home', 'snack-attack', 'sound-wave', 'world-explorer', 'science-lab')) else 1 - 0.28 * smooth(0.55, 1.15, np.hypot((X - CX) / (W / 2), (Y - CY) / (H / 2)))[..., None]
+    vig = 1 if ('stops' in P or design in ('doodle-play', 'quiz-doodles', 'spotlight-stage', 'neon-arena', 'quiz-pop', 'diagonal-slash', 'icon-frame', 'icon-frame-float', 'pet-pals', 'dream-home', 'snack-attack', 'sound-wave', 'world-explorer', 'science-lab', 'culinary-risk')) else 1 - 0.28 * smooth(0.55, 1.15, np.hypot((X - CX) / (W / 2), (Y - CY) / (H / 2)))[..., None]
     img = np.clip(img * vig + GRAIN, 0, 1)
     return (img * 255 + 0.5).astype(np.uint8)
 

@@ -850,3 +850,86 @@ def magnet():
     im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
     _ln(d, [(24, 116), (54, 116)]); _ln(d, [(106, 116), (136, 116)])
     return im
+
+
+# ======================= Culinary Risk (design 23): food science & culinary risks =======================
+def chili():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    # tapered pepper body following a curve
+    ctrl = [(48, 44), (70, 100), (112, 130), (146, 120)]
+    def bez(t):
+        u = 1 - t
+        return (u**3*ctrl[0][0] + 3*u*u*t*ctrl[1][0] + 3*u*t*t*ctrl[2][0] + t**3*ctrl[3][0],
+                u**3*ctrl[0][1] + 3*u*u*t*ctrl[1][1] + 3*u*t*t*ctrl[2][1] + t**3*ctrl[3][1])
+    left, right = [], []
+    for i in range(41):
+        t = i / 40; x, y = bez(t); x2, y2 = bez(min(1, t + 0.01)); x1, y1 = bez(max(0, t - 0.01))
+        nx, ny = -(y2 - y1), (x2 - x1); n = math.hypot(nx, ny) or 1; nx, ny = nx / n, ny / n
+        w = 22 * (1 - t) ** 0.7 + 1
+        left.append((x + nx * w, y + ny * w)); right.append((x - nx * w, y - ny * w))
+    poly = left + right[::-1]
+    ds.polygon([(x * SS, y * SS) for x, y in poly], fill=255)
+    ds.ellipse([26 * SS, 24 * SS, 70 * SS, 64 * SS], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _poly(d, [(28, 36), (44, 22), (66, 30), (60, 48), (36, 52)])          # calyx
+    _curve(d, (44, 24), (40, 10), (52, 4), (66, 8))                       # stem
+    _curve(d, (62, 66), (72, 92), (92, 108), (112, 116), w=2.4)           # shine line
+    return im
+
+def mushroom():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    ds.pieslice([16 * SS, 20 * SS, 144 * SS, 120 * SS], 180, 360, fill=255)
+    ds.rounded_rectangle([16 * SS, 62 * SS, 144 * SS, 74 * SS], radius=6 * SS, fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    for x, y, r in [(52, 44, 9), (86, 34, 7), (112, 52, 8), (74, 58, 5)]: _el(d, [x - r, y - r, x + r, y + r], fill=255)
+    _poly(d, [(64, 74), (96, 74), (102, 140), (58, 140)])           # stem
+    _arcp(d, 80, 92, 22, 8, 0, 180, w=2.4)                          # ring
+    return im
+
+def pufferfish():
+    im, d = _canvas(170)
+    sh, ds = _canvas(170)
+    ds.ellipse([28 * SS, 46 * SS, 128 * SS, 122 * SS], fill=255)                     # body (wide oval)
+    ds.polygon([(122 * SS, 84 * SS), (158 * SS, 60 * SS), (150 * SS, 84 * SS), (158 * SS, 108 * SS)], fill=255)   # tail
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    for a_ in range(-150, -20, 22):                                                   # short spikes top
+        c = math.radians(a_); _ln(d, [(78 + 50 * math.cos(c), 84 + 38 * math.sin(c)), (78 + 60 * math.cos(c), 84 + 48 * math.sin(c))], w=2.6)
+    for a_ in range(30, 160, 22):                                                     # short spikes bottom
+        c = math.radians(a_); _ln(d, [(78 + 50 * math.cos(c), 84 + 38 * math.sin(c)), (78 + 60 * math.cos(c), 84 + 48 * math.sin(c))], w=2.6)
+    _el(d, [44, 66, 60, 82]); _el(d, [50, 72, 56, 78], fill=255)                     # eye
+    _el(d, [22, 84, 34, 96])                                                          # pouty mouth
+    _poly(d, [(80, 84), (100, 72), (102, 96)])                                       # side fin
+    return im
+
+def thermometer():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    ds.ellipse([50 * SS, 100 * SS, 92 * SS, 142 * SS], fill=255)
+    ds.rounded_rectangle([60 * SS, 14 * SS, 82 * SS, 116 * SS], radius=11 * SS, fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _el(d, [60, 110, 82, 132], fill=255); _ln(d, [(71, 110), (71, 56)], w=LW * 1.4)
+    for y in (34, 50, 66, 82): _ln(d, [(90, y), (104, y)], w=2.4)
+    return im
+
+def flame():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    outer = [(80 + 46 * math.sin(t) * (1 - 0.15 * math.cos(t)) , 0) for t in []]
+    pts = []
+    for i in range(61):
+        t = i / 60
+        y = 146 - 130 * t
+        w = 50 * math.sin(math.pi * min(1, t * 1.15)) ** 0.8 * (1 - 0.55 * t)
+        pts.append((80 + w + 10 * math.sin(t * 7), y))
+    for i in range(60, -1, -1):
+        t = i / 60
+        y = 146 - 130 * t
+        w = 50 * math.sin(math.pi * min(1, t * 1.15)) ** 0.8 * (1 - 0.55 * t)
+        pts.append((80 - w + 10 * math.sin(t * 7), y))
+    ds.polygon([(x * SS, y * SS) for x, y in pts], fill=255)
+    ds.ellipse([34 * SS, 92 * SS, 126 * SS, 150 * SS], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _curve(d, (80, 140), (56, 124), (66, 96), (82, 86)); _curve(d, (82, 86), (88, 104), (104, 118), (80, 140))
+    return im
