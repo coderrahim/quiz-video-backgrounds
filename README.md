@@ -19,5 +19,6 @@ Sample renders of the quiz video backgrounds: 1920×1080, 30 fps, exactly 21 s, 
 | QB20 | Sound Wave | blue ↘, green ↑, purple ↖, orange ↙, pink ↗ (12% opacity, even spacing) + still |
 | QB21 | World Explorer | blue ↗, green ↙, purple ↓, orange ↖, pink ↘ (12% opacity, even spacing) + still |
 | QB22 | Science Lab | blue ↑, green ↘, purple ↗, orange ↓, pink ↙ (12% opacity, even spacing) + still |
+| QB23 | Culinary Risk | blue ↙, green ↑, purple ↘, orange ↗, pink ↓ (12% opacity, even spacing) + still |
 
 Rendered with `render/render.py` on the `main` branch.
