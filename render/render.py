@@ -24,6 +24,8 @@ def pal(c):
     if c.startswith("grad:"):                      # e.g. grad:#00bbf6:#000890  (centre colour : edge colour)
         _, c0, c1 = c.split(":"); a, b = hexc(c0), hexc(c1)
         P = pal("blue"); P["stops"] = [(0.0, a), (1.0, b), (1.3, b)]; P["patcol"] = a * 0.68 + b * 0.32; P["c0"], P["c1"] = a, b; return P
+    if c == "pitch":                                   # dark stadium-pitch green (football designs)
+        P = pal("green"); P["name"] = "pitch"; return P
     P = {k: hexc(v) for k, v in PALETTES[c].items() if k != "words"}; P["name"] = c; return P
 
 def backdrop(P, glow=0.55):
@@ -996,17 +998,42 @@ def movie_lover(t, P):
 
 # ---------------- Design 27: Football Star (generic football icons; even lattice) ----------------
 FOOT_OPACITY = 0.05
-FOOT_DIR = {"blue": (3, 2),       # ↘ top-left -> bottom-right
+FOOT_DIR = {"pitch": (2, -2),     # ↗ bottom-left -> top-right
+            "blue": (3, 2),       # ↘ top-left -> bottom-right
             "green": (0, 5),      # ↓ top -> bottom
             "purple": (-3, -2),   # ↖ bottom-right -> top-left
             "orange": (2, -2),    # ↗ bottom-left -> top-right
             "pink": (0, -5)}      # ↑ bottom -> top
+PITCH_STOPS = [(0.0, "#1f7a34"), (0.35, "#17602a"), (0.7, "#0e401b"), (1.0, "#061f0c")]
+_BOKEH_TOP = None
+def _pitch_extras():
+    """mowed-grass stripes (static) + floodlight bokeh positions."""
+    global _BOKEH_TOP
+    if _BOKEH_TOP is None:
+        stripes = (((X // 128) % 2) * 2 - 1).astype(np.float32)                    # alternating bands
+        fade = smooth(0.15, 0.75, Y / H)                                            # stronger lower down (pitch)
+        g = np.random.default_rng(27)
+        bk = [(g.uniform(80, W - 80), g.uniform(20, 300), g.uniform(40, 110), g.uniform(0.25, 0.6), g.uniform(0, 1)) for _ in range(14)]
+        _BOKEH_TOP = (stripes * fade, bk)
+    return _BOKEH_TOP
+
 def football_star(t, P):
     ph = t / DUR; name = P.get("name"); D = doodles
     icons = [D.football, D.jersey, D.boot, D.goal, D.crest]
     lat = build_lattice("foot-lat", icons, [D.star5, D.dot], dx=220, dy=190, size=112, small_size=26, rot=8, stroke=7.0, fill=tuple(icons))
     img = stops_radial(FRAME_STOPS.get(name, QUIZ_STOPS.get(name, DOODLE_STOPS.get(name, PURPLE_REF))), ph)
     line_col = np.float32([1, 1, 1]) * 0.45 + (hexc(FRAME_LINE[name]) if name in FRAME_LINE else P["accent"]) * 0.55
+    if name == "pitch":
+        img = stops_radial(PITCH_STOPS, ph, yscale=1.2)
+        img = img * (0.72 + 0.28 * smooth(0.0, 0.6, Y / H))[..., None]             # darker top (stadium)
+        stripes, bk = _pitch_extras()
+        img = img * (1 + 0.045 * stripes)[..., None]
+        glow = np.zeros((H, W), np.float32)
+        for x, y, r, a, p0 in bk:                                                  # soft floodlight bokeh, gentle twinkle
+            tw = 0.7 + 0.3 * np.sin(TAU * (2 * ph + p0))
+            glow += np.exp(-((X - x) ** 2 + (Y - y) ** 2) / (r * r)) * a * tw
+        img = img + (np.float32([0.85, 1.0, 0.85]) - img) * (np.clip(glow, 0, 1) * 0.10)[..., None]
+        line_col = np.float32([0.85, 1.0, 0.85])
     ln = lattice_layer(lat, ph, name, FOOT_DIR)
     return img + (line_col - img) * (ln * FOOT_OPACITY)[..., None]
 
