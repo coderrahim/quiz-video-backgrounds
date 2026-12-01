@@ -933,3 +933,54 @@ def flame():
     im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
     _curve(d, (80, 140), (56, 124), (66, 96), (82, 86)); _curve(d, (82, 86), (88, 104), (104, 118), (80, 140))
     return im
+
+
+# ======================= Car Quiz (design 24): generic car icons (no brand logos) =======================
+def car():
+    im, d = _canvas(180)
+    sh, ds = _canvas(180)
+    body = [(12, 112), (14, 92), (34, 84), (62, 58), (112, 56), (140, 80), (164, 86), (170, 104), (168, 112)]
+    ds.polygon([(x * SS, y * SS) for x, y in body], fill=255)
+    for cx in (48, 136): ds.ellipse([(cx - 22) * SS, 92 * SS, (cx + 22) * SS, 136 * SS], fill=0)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    for cx in (48, 136): _el(d, [cx - 17, 97, cx + 17, 131]); _el(d, [cx - 6, 108, cx + 6, 120], fill=255)
+    _poly(d, [(70, 64), (92, 62), (92, 82), (50, 82)]); _poly(d, [(100, 62), (110, 62), (130, 82), (100, 82)])
+    _ln(d, [(156, 92), (166, 92)])
+    return im
+
+def steering():
+    im, d = _canvas(160)
+    _el(d, [16, 16, 144, 144]); _el(d, [32, 32, 128, 128], w=2.4)
+    _el(d, [64, 64, 96, 96], fill=F)
+    _ln(d, [(32, 76), (64, 80)], w=LW * 1.6); _ln(d, [(128, 76), (96, 80)], w=LW * 1.6); _ln(d, [(80, 96), (80, 130)], w=LW * 1.6)
+    return im
+
+def tyre():
+    im, d = _canvas(160)
+    _el(d, [14, 14, 146, 146]); _el(d, [40, 40, 120, 120])
+    _el(d, [66, 66, 94, 94], fill=F)
+    for i in range(5):
+        a = math.radians(-90 + i * 72); _ln(d, [(80 + 14 * math.cos(a), 80 + 14 * math.sin(a)), (80 + 40 * math.cos(a), 80 + 40 * math.sin(a))])
+    for i in range(16):
+        a = math.radians(i * 22.5); _ln(d, [(80 + 54 * math.cos(a), 80 + 54 * math.sin(a)), (80 + 64 * math.cos(a), 80 + 64 * math.sin(a))], w=2.4)
+    return im
+
+def carkey():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    ds.rounded_rectangle([20 * SS, 30 * SS, 80 * SS, 110 * SS], radius=18 * SS, fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _el(d, [38, 46, 62, 62]); _el(d, [38, 72, 62, 88])
+    _ln(d, [(80, 70), (140, 70)]); _ln(d, [(140, 70), (140, 84)]); _ln(d, [(124, 70), (124, 80)]); _ln(d, [(110, 70), (110, 82)])
+    _el(d, [42, 14, 58, 30])
+    return im
+
+def speedo():
+    im, d = _canvas(160)
+    _arcp(d, 80, 96, 62, 62, 160, 380)
+    for i in range(9):
+        a = math.radians(160 + i * 27.5)
+        _ln(d, [(80 + 50 * math.cos(a), 96 + 50 * math.sin(a)), (80 + 60 * math.cos(a), 96 + 60 * math.sin(a))], w=2.4 if i % 2 else LW)
+    _ln(d, [(80, 96), (116, 62)], w=LW * 1.3); _el(d, [72, 88, 88, 104], fill=255)
+    _ln(d, [(40, 132), (120, 132)])
+    return im
