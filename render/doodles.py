@@ -1043,3 +1043,60 @@ def ark():
     for x in (66, 90, 114): _rr(d, [x - 7, 74, x + 7, 88], 2)                            # windows
     _ln(d, [(10, 150), (40, 144), (70, 150), (100, 144), (130, 150), (160, 144), (172, 148)], w=2.6)   # water
     return im
+
+
+# ======================= Movie Lover (design 26) =======================
+def clapper():
+    im, d = _canvas(170)
+    _rr(d, [22, 66, 148, 146], 6, fill=F)                                     # board
+    sh, ds = _canvas(170)
+    ds.polygon([(20 * SS, 62 * SS), (142 * SS, 28 * SS), (150 * SS, 52 * SS), (28 * SS, 86 * SS)], fill=255)   # clapper stick (raised)
+    a = np.asarray(_outline_shape(Image.new("L", im.size, 0), sh), np.float32); a[a < 200] = 0
+    im = Image.fromarray(np.maximum(np.asarray(im), a.astype(np.uint8))); d = ImageDraw.Draw(im)
+    for i in range(5):                                                        # diagonal stripes on stick
+        x = 40 + i * 24; _ln(d, [(x, 56 - i * 6.7), (x + 12, 78 - i * 6.7)], w=2.6)
+    _ln(d, [(22, 92), (148, 92)], w=2.4)
+    for y in (108, 124): _ln(d, [(36, y), (134, y)], w=2.2)
+    return im
+
+def reel():
+    im, d = _canvas(160)
+    _el(d, [16, 16, 144, 144]); _el(d, [70, 70, 90, 90], fill=255)
+    for i in range(5):
+        a = math.radians(-90 + i * 72); cx, cy = 80 + 38 * math.cos(a), 80 + 38 * math.sin(a)
+        _el(d, [cx - 15, cy - 15, cx + 15, cy + 15])
+    _ln(d, [(80, 144), (150, 144)], w=LW)                                    # film tail
+    return im
+
+def popcorn():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    ds.polygon([(30 * SS, 70 * SS), (130 * SS, 70 * SS), (114 * SS, 148 * SS), (46 * SS, 148 * SS)], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    for x in (60, 80, 100): _ln(d, [(x, 72), (x - (x - 80) * 0.25, 146)], w=2.6)          # stripes
+    for x, y, r in [(42, 58, 15), (64, 44, 17), (90, 42, 17), (114, 56, 16), (78, 26, 14), (54, 66, 10), (104, 68, 10)]:
+        _el(d, [x - r, y - r, x + r, y + r])
+    return im
+
+def moviecam():
+    im, d = _canvas(180)
+    _rr(d, [22, 78, 120, 140], 8, fill=F)
+    _poly(d, [(120, 94), (162, 74), (162, 144), (120, 124)])                  # lens hood
+    _el(d, [18, 20, 66, 68]); _el(d, [70, 20, 118, 68])                       # reels
+    _el(d, [38, 40, 46, 48], fill=255); _el(d, [90, 40, 98, 48], fill=255)
+    _ln(d, [(52, 140), (40, 168)]); _ln(d, [(90, 140), (102, 168)])           # tripod legs
+    return im
+
+def ticket():
+    im, d = _canvas(170)
+    sh, ds = _canvas(170)
+    ds.rounded_rectangle([14 * SS, 48 * SS, 156 * SS, 122 * SS], radius=8 * SS, fill=255)
+    ds.ellipse([2 * SS, 73 * SS, 26 * SS, 97 * SS], fill=0); ds.ellipse([144 * SS, 73 * SS, 168 * SS, 97 * SS], fill=0)   # side notches
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    for y in range(56, 118, 12): _ln(d, [(118, y), (118, y + 5)], w=2.4)     # perforation
+    p = []
+    for i in range(10):
+        r = 18 if i % 2 == 0 else 8; a = -math.pi / 2 + i * math.pi / 5
+        p.append((66 + r * math.cos(a), 86 + r * math.sin(a)))
+    _poly(d, p, fill=255)                                                     # star instead of text
+    return im
