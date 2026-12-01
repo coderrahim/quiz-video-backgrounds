@@ -1100,3 +1100,63 @@ def ticket():
         p.append((66 + r * math.cos(a), 86 + r * math.sin(a)))
     _poly(d, p, fill=255)                                                     # star instead of text
     return im
+
+
+# ======================= Football Star (design 27): generic football icons (no real clubs/numbers) =======================
+def football():
+    im, d = _canvas(160)
+    _el(d, [16, 16, 144, 144])
+    pent = [(80 + 22 * math.cos(math.radians(-90 + i * 72)), 80 + 22 * math.sin(math.radians(-90 + i * 72))) for i in range(5)]
+    _poly(d, pent, fill=255)
+    for i in range(5):
+        a = math.radians(-90 + i * 72); x, y = pent[i]
+        x2, y2 = 80 + 50 * math.cos(a), 80 + 50 * math.sin(a); _ln(d, [(x, y), (x2, y2)])
+        for s_ in (-1, 1):
+            b = a + s_ * math.radians(30); _ln(d, [(x2, y2), (80 + 64 * math.cos(b), 80 + 64 * math.sin(b))])
+    return im
+
+def jersey():
+    im, d = _canvas(170)
+    sh, ds = _canvas(170)
+    pts = [(58, 20), (72, 30), (98, 30), (112, 20), (150, 42), (138, 72), (122, 64), (122, 150), (48, 150), (48, 64), (32, 72), (20, 42)]
+    ds.polygon([(x * SS, y * SS) for x, y in pts], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _arcp(d, 85, 26, 14, 12, 0, 180)                          # collar
+    _ln(d, [(48, 90), (122, 90)], w=LW * 1.2); _ln(d, [(48, 104), (122, 104)], w=LW * 1.2)   # chest stripes
+    return im
+
+def boot():
+    im, d = _canvas(170)
+    sh, ds = _canvas(170)
+    pts = [(40, 34), (78, 34), (80, 80), (120, 92), (152, 104), (156, 124), (30, 124), (28, 90)]
+    ds.polygon([(x * SS, y * SS) for x, y in pts], fill=255)
+    ds.ellipse([132 * SS, 98 * SS, 160 * SS, 126 * SS], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    for x in (88, 100, 112): _ln(d, [(x - 4, 84), (x + 6, 94)], w=2.4)          # laces
+    _ln(d, [(30, 124), (156, 124)], w=LW * 1.3)
+    for x in (44, 70, 104, 136): _rr(d, [x - 5, 124, x + 5, 136], 2, fill=255)    # studs
+    return im
+
+def goal():
+    im, d = _canvas(180)
+    _ln(d, [(22, 144), (22, 40), (158, 40), (158, 144)], w=LW * 1.6)                 # posts + crossbar
+    _ln(d, [(22, 40), (40, 62), (140, 62), (158, 40)], w=2.4)                        # net depth top
+    _ln(d, [(40, 62), (40, 144)], w=2.2); _ln(d, [(140, 62), (140, 144)], w=2.2)
+    for x in (66, 90, 114): _ln(d, [(x, 62), (x, 144)], w=2.0)
+    for y in (90, 118): _ln(d, [(40, y), (140, y)], w=2.0)
+    _ln(d, [(8, 146), (172, 146)])
+    return im
+
+def crest():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    pts = [(80, 14), (136, 30), (132, 92), (80, 146), (28, 92), (24, 30)]
+    ds.polygon([(x * SS, y * SS) for x, y in pts], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _poly(d, [(80, 30), (122, 42), (119, 90), (80, 130), (41, 90), (38, 42)], w=2.4)
+    p = []
+    for i in range(10):
+        r = 22 if i % 2 == 0 else 9; a = -math.pi / 2 + i * math.pi / 5
+        p.append((80 + r * math.cos(a), 76 + r * math.sin(a)))
+    _poly(d, p, fill=255)
+    return im
