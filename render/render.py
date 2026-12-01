@@ -995,7 +995,7 @@ def movie_lover(t, P):
     return img + (line_col - img) * (ln * MOVIE_OPACITY)[..., None]
 
 # ---------------- Design 27: Football Star (generic football icons; even lattice) ----------------
-FOOT_OPACITY = 0.12
+FOOT_OPACITY = 0.05
 FOOT_DIR = {"blue": (3, 2),       # ↘ top-left -> bottom-right
             "green": (0, 5),      # ↓ top -> bottom
             "purple": (-3, -2),   # ↖ bottom-right -> top-left
