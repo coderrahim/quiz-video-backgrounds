@@ -28,6 +28,8 @@ def pal(c):
         P = pal("green"); P["name"] = "pitch"; return P
     if c == "navy":                                    # dark stadium navy (football designs)
         P = pal("blue"); P["name"] = "navy"; return P
+    if c == "ember":                                   # dark burnt orange (football designs)
+        P = pal("orange"); P["name"] = "ember"; return P
     P = {k: hexc(v) for k, v in PALETTES[c].items() if k != "words"}; P["name"] = c; return P
 
 def backdrop(P, glow=0.55):
@@ -1002,6 +1004,7 @@ def movie_lover(t, P):
 FOOT_OPACITY = 0.05
 FOOT_DIR = {"pitch": (2, -2),     # ↗ bottom-left -> top-right
             "navy": (3, 2),       # ↘ top-left -> bottom-right
+            "ember": (-3, -2),    # ↖ bottom-right -> top-left
             "blue": (3, 2),       # ↘ top-left -> bottom-right
             "green": (0, 5),      # ↓ top -> bottom
             "purple": (-3, -2),   # ↖ bottom-right -> top-left
@@ -1009,7 +1012,8 @@ FOOT_DIR = {"pitch": (2, -2),     # ↗ bottom-left -> top-right
             "pink": (0, -5)}      # ↑ bottom -> top
 PITCH_STOPS = [(0.0, "#1f7a34"), (0.35, "#17602a"), (0.7, "#0e401b"), (1.0, "#061f0c")]
 NAVY_STOPS = [(0.0, "#1d4596"), (0.35, "#153476"), (0.7, "#0c2150"), (1.0, "#050e29")]
-STADIUM = {"pitch": (PITCH_STOPS, [0.85, 1.0, 0.85]), "navy": (NAVY_STOPS, [0.80, 0.90, 1.0])}
+EMBER_STOPS = [(0.0, "#8f3d0d"), (0.35, "#6e2d08"), (0.7, "#461c05"), (1.0, "#1e0b02")]
+STADIUM = {"pitch": (PITCH_STOPS, [0.85, 1.0, 0.85]), "navy": (NAVY_STOPS, [0.80, 0.90, 1.0]), "ember": (EMBER_STOPS, [1.0, 0.88, 0.75])}
 _BOKEH_TOP = None
 def _pitch_extras():
     """mowed-grass stripes (static) + floodlight bokeh positions."""
