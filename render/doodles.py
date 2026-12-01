@@ -984,3 +984,62 @@ def speedo():
     _ln(d, [(80, 96), (116, 62)], w=LW * 1.3); _el(d, [72, 88, 88, 104], fill=255)
     _ln(d, [(40, 132), (120, 132)])
     return im
+
+
+# ======================= Bible Quiz (design 25): no cross symbol =======================
+def openbook():
+    im, d = _canvas(170)
+    _poly(d, [(85, 44), (60, 32), (18, 34), (18, 128), (60, 126), (85, 138)])
+    _poly(d, [(85, 44), (110, 32), (152, 34), (152, 128), (110, 126), (85, 138)])
+    _ln(d, [(85, 44), (85, 138)])
+    for y in (56, 72, 88, 104): _ln(d, [(30, y), (72, y + 3)], w=2.2); _ln(d, [(98, y + 3), (140, y)], w=2.2)
+    return im
+
+def dove():
+    im, d = _canvas(170)
+    sh, ds = _canvas(170)
+    body = [(30, 98), (56, 84), (84, 80), (112, 86), (134, 80), (150, 84), (138, 94), (118, 106), (88, 116), (58, 114)]
+    ds.polygon([(x * SS, y * SS) for x, y in body], fill=255)
+    ds.ellipse([118 * SS, 66 * SS, 150 * SS, 96 * SS], fill=255)                        # head
+    ds.polygon([(66 * SS, 88 * SS), (60 * SS, 30 * SS), (96 * SS, 52 * SS), (104 * SS, 86 * SS)], fill=255)   # wing
+    ds.polygon([(30 * SS, 98 * SS), (8 * SS, 86 * SS), (14 * SS, 104 * SS), (8 * SS, 120 * SS), (40 * SS, 108 * SS)], fill=255)   # tail
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _poly(d, [(150, 78), (164, 82), (150, 86)])                                          # beak
+    _el(d, [134, 74, 140, 80], fill=255)                                                 # eye
+    _curve(d, (158, 84), (154, 104), (146, 120), (136, 134))                             # olive branch
+    for t, s_ in [(0.35, 1), (0.6, -1), (0.85, 1)]:
+        x, y = 158 - 22 * t, 84 + 50 * t
+        _poly(d, [(x, y), (x + s_ * 16, y - 4), (x + s_ * 6, y + 6)], fill=255)
+    return im
+
+def oillamp():
+    im, d = _canvas(170)
+    sh, ds = _canvas(170)
+    ds.ellipse([24 * SS, 84 * SS, 124 * SS, 134 * SS], fill=255)
+    ds.polygon([(110 * SS, 96 * SS), (156 * SS, 92 * SS), (156 * SS, 106 * SS), (112 * SS, 122 * SS)], fill=255)   # spout
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _arcp(d, 26, 108, 14, 14, 90, 270)                                                   # handle
+    _el(d, [62, 90, 86, 100])                                                            # filling hole
+    _rr(d, [54, 134, 94, 142], 3)                                                        # base
+    flame_pts = [(150, 90), (142, 74), (146, 56), (154, 40), (162, 58), (164, 74), (158, 90)]
+    _poly(d, flame_pts, fill=F)
+    return im
+
+def scroll():
+    im, d = _canvas(170)
+    _rr(d, [36, 40, 134, 130], 4, fill=F)
+    for x in (30, 140):
+        _rr(d, [x - 10, 28, x + 10, 142], 10)
+        _ln(d, [(x, 16), (x, 28)], w=LW * 1.2); _ln(d, [(x, 142), (x, 154)], w=LW * 1.2)
+    for y in (58, 74, 90, 106): _ln(d, [(52, y), (118, y)], w=2.2)
+    return im
+
+def ark():
+    im, d = _canvas(180)
+    _poly(d, [(14, 100), (166, 100), (148, 140), (32, 140)], fill=F)                     # hull
+    _ln(d, [(22, 118), (158, 118)], w=2.4)
+    _rr(d, [50, 64, 130, 100], 3)                                                        # cabin
+    _poly(d, [(42, 66), (90, 38), (138, 66)])                                            # roof
+    for x in (66, 90, 114): _rr(d, [x - 7, 74, x + 7, 88], 2)                            # windows
+    _ln(d, [(10, 150), (40, 144), (70, 150), (100, 144), (130, 150), (160, 144), (172, 148)], w=2.6)   # water
+    return im
