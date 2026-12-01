@@ -22,5 +22,6 @@ Sample renders of the quiz video backgrounds: 1920×1080, 30 fps, exactly 21 s, 
 | QB23 | Culinary Risk | blue ↙, green ↑, purple ↘, orange ↗, pink ↓ (12% opacity, even spacing) + still |
 | QB24 | Car Quiz | blue ↓, green ↖, purple ↙, orange ↘, pink ↗ (12% opacity, even spacing, no brand logos) + still |
 | QB25 | Bible Quiz | blue ↗, green ↓, purple ↑, orange ↙, pink ↖ (12% opacity, even spacing, no cross symbol) + still |
+| QB26 | Movie Lover | blue ↖, purple ↓, orange ↑ (12% opacity, even spacing) + still |
 
 Rendered with `render/render.py` on the `main` branch.
