@@ -30,6 +30,8 @@ def pal(c):
         P = pal("blue"); P["name"] = "navy"; return P
     if c == "ember":                                   # dark burnt orange (football designs)
         P = pal("orange"); P["name"] = "ember"; return P
+    if c in ("xred", "xgreen"):                        # Christmas red / pine green
+        P = pal("pink" if c == "xred" else "green"); P["name"] = c; return P
     P = {k: hexc(v) for k, v in PALETTES[c].items() if k != "words"}; P["name"] = c; return P
 
 def backdrop(P, glow=0.55):
@@ -1048,8 +1050,13 @@ def football_star(t, P):
     return img + (line_col - img) * (ln * FOOT_OPACITY)[..., None]
 
 # ---------------- Design 28: Christmas Feast (Christmas food; even lattice) ----------------
-XMAS_OPACITY = 0.12
-XMAS_DIR = {"blue": (3, 2),       # ↘ top-left -> bottom-right
+XMAS_OPACITY = 0.05
+XMAS_STOPS = {"xred": [(0.0, "#c21f32"), (0.4, "#951426"), (0.75, "#600b17"), (1.0, "#2c0409")],
+              "xgreen": [(0.0, "#22803f"), (0.4, "#17602f"), (0.75, "#0d3d1f"), (1.0, "#04190d")]}
+XMAS_LINE = {"xred": [1.0, 0.94, 0.86], "xgreen": [1.0, 0.95, 0.82]}
+XMAS_DIR = {"xred": (3, 2),       # ↘ top-left -> bottom-right
+            "xgreen": (-2, 2),    # ↙ top-right -> bottom-left
+            "blue": (3, 2),       # ↘ top-left -> bottom-right
             "green": (-2, 2),     # ↙ top-right -> bottom-left
             "purple": (0, -5),    # ↑ bottom -> top
             "orange": (-3, -2),   # ↖ bottom-right -> top-left
@@ -1060,6 +1067,9 @@ def christmas_feast(t, P):
     lat = build_lattice("xmas-lat", icons, [D.star5, D.snowflake], dx=220, dy=190, size=112, small_size=30, rot=8, stroke=7.0, fill=tuple(icons))
     img = stops_radial(FRAME_STOPS.get(name, QUIZ_STOPS.get(name, DOODLE_STOPS.get(name, PURPLE_REF))), ph)
     line_col = np.float32([1, 1, 1]) * 0.45 + (hexc(FRAME_LINE[name]) if name in FRAME_LINE else P["accent"]) * 0.55
+    if name in XMAS_STOPS:
+        img = stops_radial(XMAS_STOPS[name], ph, yscale=1.2)
+        line_col = np.float32(XMAS_LINE[name])
     ln = lattice_layer(lat, ph, name, XMAS_DIR)
     return img + (line_col - img) * (ln * XMAS_OPACITY)[..., None]
 
