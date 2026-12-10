@@ -1047,13 +1047,29 @@ def football_star(t, P):
     ln = lattice_layer(lat, ph, name, FOOT_DIR)
     return img + (line_col - img) * (ln * FOOT_OPACITY)[..., None]
 
-DESIGNS = {"hex-pulse": hex_pulse, "radar-rings": radar_rings, "geo-tiles": geo_tiles, "doodle-play": doodle_play, "quiz-doodles": quiz_doodles, "spotlight-stage": spotlight_stage, "neon-arena": neon_arena, "quiz-pop": quiz_pop, "diagonal-slash": diagonal_slash, "icon-frame": icon_frame_scroll, "icon-frame-float": icon_frame, "pet-pals": pet_pals, "dream-home": dream_home, "snack-attack": snack_attack, "sound-wave": sound_wave, "world-explorer": world_explorer, "science-lab": science_lab, "culinary-risk": culinary_risk, "car-quiz": car_quiz, "bible-quiz": bible_quiz, "movie-lover": movie_lover, "football-star": football_star,
+# ---------------- Design 28: Christmas Feast (Christmas food; even lattice) ----------------
+XMAS_OPACITY = 0.12
+XMAS_DIR = {"blue": (3, 2),       # ↘ top-left -> bottom-right
+            "green": (-2, 2),     # ↙ top-right -> bottom-left
+            "purple": (0, -5),    # ↑ bottom -> top
+            "orange": (-3, -2),   # ↖ bottom-right -> top-left
+            "pink": (0, 5)}       # ↓ top -> bottom
+def christmas_feast(t, P):
+    ph = t / DUR; name = P.get("name"); D = doodles
+    icons = [D.gingerbread, D.candycane, D.pudding, D.turkeyleg, D.cocoa]
+    lat = build_lattice("xmas-lat", icons, [D.star5, D.snowflake], dx=220, dy=190, size=112, small_size=30, rot=8, stroke=7.0, fill=tuple(icons))
+    img = stops_radial(FRAME_STOPS.get(name, QUIZ_STOPS.get(name, DOODLE_STOPS.get(name, PURPLE_REF))), ph)
+    line_col = np.float32([1, 1, 1]) * 0.45 + (hexc(FRAME_LINE[name]) if name in FRAME_LINE else P["accent"]) * 0.55
+    ln = lattice_layer(lat, ph, name, XMAS_DIR)
+    return img + (line_col - img) * (ln * XMAS_OPACITY)[..., None]
+
+DESIGNS = {"hex-pulse": hex_pulse, "radar-rings": radar_rings, "geo-tiles": geo_tiles, "doodle-play": doodle_play, "quiz-doodles": quiz_doodles, "spotlight-stage": spotlight_stage, "neon-arena": neon_arena, "quiz-pop": quiz_pop, "diagonal-slash": diagonal_slash, "icon-frame": icon_frame_scroll, "icon-frame-float": icon_frame, "pet-pals": pet_pals, "dream-home": dream_home, "snack-attack": snack_attack, "sound-wave": sound_wave, "world-explorer": world_explorer, "science-lab": science_lab, "culinary-risk": culinary_risk, "car-quiz": car_quiz, "bible-quiz": bible_quiz, "movie-lover": movie_lover, "football-star": football_star, "christmas-feast": christmas_feast,
            "bokeh-sparkle": lambda t, P: bokeh_sparkle(t, P, canva_radial(P["c0"], P["c1"]) if "c0" in P else backdrop(P))}
 
 def frame(design, color, t):
     P = pal(color)
     img = DESIGNS[design](t, P)
-    vig = 1 if ('stops' in P or design in ('doodle-play', 'quiz-doodles', 'spotlight-stage', 'neon-arena', 'quiz-pop', 'diagonal-slash', 'icon-frame', 'icon-frame-float', 'pet-pals', 'dream-home', 'snack-attack', 'sound-wave', 'world-explorer', 'science-lab', 'culinary-risk', 'car-quiz', 'bible-quiz', 'movie-lover', 'football-star')) else 1 - 0.28 * smooth(0.55, 1.15, np.hypot((X - CX) / (W / 2), (Y - CY) / (H / 2)))[..., None]
+    vig = 1 if ('stops' in P or design in ('doodle-play', 'quiz-doodles', 'spotlight-stage', 'neon-arena', 'quiz-pop', 'diagonal-slash', 'icon-frame', 'icon-frame-float', 'pet-pals', 'dream-home', 'snack-attack', 'sound-wave', 'world-explorer', 'science-lab', 'culinary-risk', 'car-quiz', 'bible-quiz', 'movie-lover', 'football-star', 'christmas-feast')) else 1 - 0.28 * smooth(0.55, 1.15, np.hypot((X - CX) / (W / 2), (Y - CY) / (H / 2)))[..., None]
     img = np.clip(img * vig + GRAIN, 0, 1)
     return (img * 255 + 0.5).astype(np.uint8)
 

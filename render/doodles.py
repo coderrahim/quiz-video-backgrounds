@@ -1160,3 +1160,79 @@ def crest():
         p.append((80 + r * math.cos(a), 76 + r * math.sin(a)))
     _poly(d, p, fill=255)
     return im
+
+
+# ======================= Christmas Feast (design 28): Christmas food =======================
+def gingerbread():
+    im, d = _canvas(170)
+    sh, ds = _canvas(170)
+    ds.ellipse([60 * SS, 10 * SS, 110 * SS, 58 * SS], fill=255)                                         # head
+    ds.rounded_rectangle([56 * SS, 50 * SS, 114 * SS, 118 * SS], radius=20 * SS, fill=255)             # body
+    for pts in [[(60, 62), (18, 78), (24, 96), (62, 86)], [(110, 62), (152, 78), (146, 96), (108, 86)],  # arms
+                [(62, 106), (40, 150), (62, 158), (82, 116)], [(108, 106), (130, 150), (108, 158), (88, 116)]]:  # legs
+        ds.polygon([(x * SS, y * SS) for x, y in pts], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _el(d, [72, 26, 80, 34], fill=255); _el(d, [90, 26, 98, 34], fill=255)                              # eyes
+    _arcp(d, 85, 38, 10, 7, 20, 160, w=2.4)                                                             # smile
+    for y in (70, 86, 102): _el(d, [81, y - 4, 89, y + 4], fill=255)                                    # buttons
+    _ln(d, [(28, 82), (34, 90), (40, 82)], w=2.2); _ln(d, [(142, 82), (136, 90), (130, 82)], w=2.2)    # icing
+    return im
+
+def candycane():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    ds.rounded_rectangle([82 * SS, 52 * SS, 108 * SS, 150 * SS], radius=13 * SS, fill=255)             # stick
+    a = Image.new("L", im.size, 0); da = ImageDraw.Draw(a)
+    da.arc([40 * SS, 14 * SS, 108 * SS, 82 * SS], 180, 360, fill=255, width=int(26 * SS))              # hook
+    sh = Image.fromarray(np.maximum(np.asarray(sh), np.asarray(a)))
+    ds = ImageDraw.Draw(sh); ds.ellipse([40 * SS, 36 * SS, 66 * SS, 62 * SS], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    for y in range(66, 150, 18): _ln(d, [(84, y + 10), (106, y)], w=LW * 1.1)                          # stripes
+    for ang in (200, 240, 280, 320): c = math.radians(ang); _ln(d, [(74 + 22 * math.cos(c), 48 + 22 * math.sin(c)), (74 + 40 * math.cos(c), 48 + 40 * math.sin(c))], w=LW * 1.1)
+    return im
+
+def pudding():
+    im, d = _canvas(170)
+    sh, ds = _canvas(170)
+    ds.pieslice([24 * SS, 40 * SS, 146 * SS, 176 * SS], 180, 360, fill=255)                 # dome
+    ds.rectangle([24 * SS, 106 * SS, 146 * SS, 116 * SS], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _rr(d, [10, 116, 160, 128], 6)                                                        # plate
+    drip = [(32, 78), (44, 92), (56, 80), (68, 96), (82, 80), (96, 94), (110, 80), (124, 92), (138, 78)]
+    _ln(d, drip)                                                                          # custard edge
+    for x, y in [(46, 104), (104, 102), (128, 108), (76, 108)]: _el(d, [x - 4, y - 3, x + 4, y + 3], fill=255)   # raisins (low)
+    _poly(d, [(85, 44), (62, 32), (54, 44), (70, 48), (58, 56)], fill=255)                # holly leaves
+    _poly(d, [(85, 44), (108, 32), (116, 44), (100, 48), (112, 56)], fill=255)
+    for x in (79, 91): _el(d, [x - 6, 34, x + 6, 46], fill=255)                          # berries
+    return im
+
+def turkeyleg():
+    im, d = _canvas(170)
+    sh, ds = _canvas(170)
+    ds.ellipse([18 * SS, 30 * SS, 112 * SS, 118 * SS], fill=255)                                      # meat
+    ds.polygon([(86 * SS, 96 * SS), (100 * SS, 82 * SS), (138 * SS, 120 * SS), (124 * SS, 134 * SS)], fill=255)   # bone
+    for cx, cy in [(140, 118), (126, 140)]: ds.ellipse([(cx - 13) * SS, (cy - 13) * SS, (cx + 13) * SS, (cy + 13) * SS], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _arcp(d, 62, 72, 28, 24, 200, 260, w=2.4)                                                          # shine
+    return im
+
+def cocoa():
+    im, d = _canvas(170)
+    sh, ds = _canvas(170)
+    ds.rounded_rectangle([30 * SS, 60 * SS, 120 * SS, 146 * SS], radius=14 * SS, fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _arcp(d, 120, 102, 20, 22, -90, 90)                                                               # handle
+    _rr(d, [48, 48, 76, 70], 6, fill=F); _rr(d, [74, 44, 100, 66], 6, fill=F)                         # marshmallows
+    for x in (56, 76, 96): _curve(d, (x, 36), (x - 8, 26), (x + 8, 18), (x, 6), w=2.6)                # steam
+    _ln(d, [(44, 92), (106, 92)], w=2.4)
+    return im
+
+def snowflake():
+    im, d = _canvas(100)
+    for k in range(6):
+        a = math.radians(k * 60); x2, y2 = 50 + 40 * math.cos(a), 50 + 40 * math.sin(a)
+        _ln(d, [(50, 50), (x2, y2)], w=LW * 1.3)
+        for s_ in (-1, 1):
+            b = a + s_ * math.radians(40); xm, ym = 50 + 26 * math.cos(a), 50 + 26 * math.sin(a)
+            _ln(d, [(xm, ym), (xm + 12 * math.cos(b), ym + 12 * math.sin(b))], w=LW * 1.1)
+    return im
