@@ -24,5 +24,6 @@ Sample renders of the quiz video backgrounds: 1920×1080, 30 fps, exactly 21 s, 
 | QB25 | Bible Quiz | blue ↗, green ↓, purple ↑, orange ↙, pink ↖ (12% opacity, even spacing, no cross symbol) + still |
 | QB26 | Movie Lover | blue ↖, purple ↓, orange ↑ (12% opacity, even spacing) + still |
 | QB27 | Football Star | pitch green ↗, dark navy ↘, dark burnt orange ↖ (stadium style, 5% icons) + stills |
+| QB28 | Christmas Feast | Christmas red ↘, pine green ↙ (5% opacity) + stills |
 
 Rendered with `render/render.py` on the `main` branch.
