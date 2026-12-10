@@ -30,8 +30,8 @@ def pal(c):
         P = pal("blue"); P["name"] = "navy"; return P
     if c == "ember":                                   # dark burnt orange (football designs)
         P = pal("orange"); P["name"] = "ember"; return P
-    if c in ("xred", "xgreen"):                        # Christmas red / pine green
-        P = pal("pink" if c == "xred" else "green"); P["name"] = c; return P
+    if c in ("xred", "xgreen", "xorange"):             # Christmas red / pine green / warm orange
+        P = pal({"xred": "pink", "xgreen": "green", "xorange": "orange"}[c]); P["name"] = c; return P
     P = {k: hexc(v) for k, v in PALETTES[c].items() if k != "words"}; P["name"] = c; return P
 
 def backdrop(P, glow=0.55):
@@ -1052,10 +1052,12 @@ def football_star(t, P):
 # ---------------- Design 28: Christmas Feast (Christmas food; even lattice) ----------------
 XMAS_OPACITY = 0.05
 XMAS_STOPS = {"xred": [(0.0, "#c21f32"), (0.4, "#951426"), (0.75, "#600b17"), (1.0, "#2c0409")],
-              "xgreen": [(0.0, "#22803f"), (0.4, "#17602f"), (0.75, "#0d3d1f"), (1.0, "#04190d")]}
-XMAS_LINE = {"xred": [1.0, 0.94, 0.86], "xgreen": [1.0, 0.95, 0.82]}
+              "xgreen": [(0.0, "#22803f"), (0.4, "#17602f"), (0.75, "#0d3d1f"), (1.0, "#04190d")],
+              "xorange": [(0.0, "#e07a1f"), (0.4, "#b55812"), (0.75, "#73340a"), (1.0, "#2e1203")]}
+XMAS_LINE = {"xred": [1.0, 0.94, 0.86], "xgreen": [1.0, 0.95, 0.82], "xorange": [1.0, 0.95, 0.85]}
 XMAS_DIR = {"xred": (3, 2),       # ↘ top-left -> bottom-right
             "xgreen": (-2, 2),    # ↙ top-right -> bottom-left
+            "xorange": (2, -2),   # ↗ bottom-left -> top-right
             "blue": (3, 2),       # ↘ top-left -> bottom-right
             "green": (-2, 2),     # ↙ top-right -> bottom-left
             "purple": (0, -5),    # ↑ bottom -> top
