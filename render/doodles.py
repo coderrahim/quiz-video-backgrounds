@@ -1236,3 +1236,64 @@ def snowflake():
             b = a + s_ * math.radians(40); xm, ym = 50 + 26 * math.cos(a), 50 + 26 * math.sin(a)
             _ln(d, [(xm, ym), (xm + 12 * math.cos(b), ym + 12 * math.sin(b))], w=LW * 1.1)
     return im
+
+
+# ======================= Birthday Guess (design 29): when were they born? =======================
+def calendar():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    ds.rounded_rectangle([22 * SS, 30 * SS, 138 * SS, 140 * SS], radius=12 * SS, fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _ln(d, [(22, 58), (138, 58)])                                                  # header bar
+    for x in (50, 110): _rr(d, [x - 5, 18, x + 5, 42], 4, fill=255)                # rings
+    for r in range(3):
+        for c in range(4):
+            x, y = 40 + c * 27, 76 + r * 22
+            if (r, c) == (1, 2): _el(d, [x - 10, y - 10, x + 10, y + 10], w=2.6); _el(d, [x - 4, y - 4, x + 4, y + 4], fill=255)   # circled day
+            else: _el(d, [x - 3, y - 3, x + 3, y + 3], fill=255)
+    return im
+
+def cake():
+    im, d = _canvas(170)
+    sh, ds = _canvas(170)
+    ds.rounded_rectangle([30 * SS, 92 * SS, 140 * SS, 146 * SS], radius=8 * SS, fill=255)   # bottom tier
+    ds.rounded_rectangle([48 * SS, 58 * SS, 122 * SS, 96 * SS], radius=8 * SS, fill=255)    # top tier
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _ln(d, [(32, 108), (46, 118), (60, 108), (74, 118), (88, 108), (102, 118), (116, 108), (130, 118), (138, 110)], w=2.6)   # icing
+    _rr(d, [16, 146, 154, 156], 5)                                                  # plate
+    for x in (68, 85, 102):
+        _rr(d, [x - 4, 32, x + 4, 58], 3)                                           # candles
+        _poly(d, [(x, 12), (x - 6, 24), (x, 30), (x + 6, 24)], w=2.2, fill=255)     # flames
+    return im
+
+def hourglass():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    ds.polygon([(46 * SS, 30 * SS), (114 * SS, 30 * SS), (84 * SS, 80 * SS), (114 * SS, 130 * SS), (46 * SS, 130 * SS), (76 * SS, 80 * SS)], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _rr(d, [34, 18, 126, 30], 5, fill=F); _rr(d, [34, 130, 126, 142], 5, fill=F)   # caps
+    _poly(d, [(62, 128), (80, 108), (98, 128)], w=2.2, fill=255)                   # sand heap
+    _ln(d, [(80, 84), (80, 104)], w=2.0)                                           # falling sand
+    _poly(d, [(64, 44), (96, 44), (80, 64)], w=2.2, fill=255)                       # top sand
+    return im
+
+def gift():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    ds.rounded_rectangle([30 * SS, 72 * SS, 130 * SS, 142 * SS], radius=8 * SS, fill=255)
+    ds.rounded_rectangle([22 * SS, 52 * SS, 138 * SS, 76 * SS], radius=7 * SS, fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _ln(d, [(80, 52), (80, 142)], w=LW * 1.6)                                       # ribbon
+    _curve(d, (80, 52), (56, 22), (38, 44), (80, 52))                               # bow loops
+    _curve(d, (80, 52), (104, 22), (122, 44), (80, 52))
+    return im
+
+def balloon():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    ds.ellipse([38 * SS, 14 * SS, 122 * SS, 112 * SS], fill=255)
+    ds.polygon([(72 * SS, 110 * SS), (88 * SS, 110 * SS), (80 * SS, 120 * SS)], fill=255)   # knot
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _arcp(d, 80, 63, 30, 36, 200, 250, w=2.6)                                       # shine
+    _curve(d, (80, 120), (64, 132), (96, 140), (78, 154), w=2.4)                    # string
+    return im
