@@ -1297,3 +1297,52 @@ def balloon():
     _arcp(d, 80, 63, 30, 36, 200, 250, w=2.6)                                       # shine
     _curve(d, (80, 120), (64, 132), (96, 140), (78, 154), w=2.4)                    # string
     return im
+
+
+# ======================= Flag Finder (design 30): guess the country by flag =======================
+# Generic flag shapes only: no real country's colours, stripes or emblems.
+def _wave_pts(x0, y0, w, h, amp, n=24):
+    top = [(x0 + w * i / n, y0 + amp * math.sin(math.pi * 2 * i / n)) for i in range(n + 1)]
+    bot = [(x0 + w * i / n, y0 + h + amp * math.sin(math.pi * 2 * i / n)) for i in range(n, -1, -1)]
+    return top + bot
+
+def waveflag():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    ds.polygon([(x * SS, y * SS) for x, y in _wave_pts(44, 28, 96, 62, 7)], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _ln(d, [(40, 18), (40, 148)], w=LW * 1.3)                                  # pole
+    _el(d, [34, 10, 46, 22], fill=255)                                           # finial
+    _rr(d, [26, 144, 54, 152], 3)                                                # base
+    return im
+
+def pennant():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    ds.polygon([(46 * SS, 26 * SS), (136 * SS, 56 * SS), (46 * SS, 86 * SS)], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _ln(d, [(42, 16), (42, 148)], w=LW * 1.3)
+    _el(d, [36, 8, 48, 20], fill=255)
+    _rr(d, [28, 144, 56, 152], 3)
+    return im
+
+def bunting():
+    im, d = _canvas(170)
+    _curve(d, (10, 40), (55, 70), (115, 70), (160, 40), w=LW)                   # string
+    for t in (0.18, 0.5, 0.82):
+        u = 1 - t
+        x = u**3 * 10 + 3 * u * u * t * 55 + 3 * u * t * t * 115 + t**3 * 160
+        y = u**3 * 40 + 3 * u * u * t * 70 + 3 * u * t * t * 70 + t**3 * 40
+        _poly(d, [(x - 20, y), (x + 20, y), (x, y + 52)], fill=F)
+    return im
+
+def flagmap():
+    im, d = _canvas(160)
+    sh, ds = _canvas(160)
+    ds.polygon([(p[0] * SS, p[1] * SS) for p in [(18, 50), (58, 38), (102, 50), (142, 38), (142, 132), (102, 144), (58, 132), (18, 144)]], fill=255)
+    im = _outline_shape(im, sh); d = ImageDraw.Draw(im)
+    _ln(d, [(58, 38), (58, 132)], w=2.4); _ln(d, [(102, 50), (102, 144)], w=2.4)   # folds
+    _ln(d, [(80, 112), (80, 16)], w=2.6)                                          # flag pin
+    _poly(d, [(80, 16), (114, 26), (80, 38)], w=2.4, fill=255)
+    _el(d, [74, 106, 86, 118], fill=255)
+    return im
