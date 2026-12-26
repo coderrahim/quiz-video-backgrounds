@@ -1092,7 +1092,7 @@ def birthday_guess(t, P):
     return img + (line_col - img) * (ln * BDAY_OPACITY)[..., None]
 
 # ---------------- Design 30: Flag Finder ("Guess the country by flag"; even lattice, generic flags) ----------------
-FLAG_OPACITY = 0.05
+FLAG_OPACITY = 0.10
 FLAG_DIR = {"blue": (3, 2),       # ↘ top-left -> bottom-right
             "green": (2, -2),     # ↗ bottom-left -> top-right
             "purple": (0, 5),     # ↓ top -> bottom
